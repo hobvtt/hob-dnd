@@ -6,6 +6,18 @@ rules and simulates SRD 5.2.1 and your own creations through one path.
 
 **Status:** pre-release architecture and initial development. No supported release yet.
 
+## Development
+
+You need Node 26 (LTS) with corepack, which provides the pnpm version in `package.json`.
+
+```sh
+corepack enable
+pnpm install
+pnpm check             # Biome lint and format check (pnpm fix writes fixes)
+pnpm typecheck
+pnpm test
+```
+
 See [architecture](docs/architecture.md) and [contributor guidance](AGENTS.md).
 
 This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of

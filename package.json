@@ -1,0 +1,26 @@
+{
+	"name": "@hobvtt/dnd",
+	"version": "0.0.0",
+	"description": "The D&D 2024 rules pack for hob: SRD 5.2.1 and homebrew through one grammar.",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@12.30.1",
+	"engines": {
+		"node": ">=26"
+	},
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check": "biome check .",
+		"fix": "biome check --write .",
+		"typecheck": "tsc -p .",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@types/node": "^26.6.12",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2"
+	}
+}
