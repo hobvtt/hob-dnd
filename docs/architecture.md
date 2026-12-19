@@ -1,22 +1,55 @@
 # Hob D&D — architecture
 
-## Architecture
+Hob D&D is the D&D 2024 rules pack for [hob](https://github.com/hobvtt/hob): an ordinary hob
+extension in TypeScript, built on `@hobvtt/rules` and `@hobvtt/wiki`, with no special access to hob's
+core. Read hob's [architecture](https://github.com/hobvtt/hob/blob/main/docs/architecture.md) first.
 
-- Own D&D-specific vocabulary, rule resolution, content grammar and semantic compilation into executable mechanics.
-- Consume Hob Rules and Hob Wiki through public interfaces where needed. Remain usable headlessly without the VTT.
-- Evaluate dnd-srd-engine, the existing generic kernel and typed rule elements with representative RAW scenarios. Reuse maintained upstream solutions where suitable.
-- Compile standard RAW prose and mechanically compatible homebrew through the same readers, validators and runtime. Unsupported or ambiguous mechanics produce diagnostics or explicit GM adjudication, never silent approximations.
-- AI-assisted authoring is optional; validated mechanics execute without model calls.
-- Distribute only legally permitted SRD 5.2.1 content with required CC BY 4.0 attribution, and original or properly licensed fixtures. No proprietary sourcebooks.
+## Goal
 
-First slice: compile a simple attack and original homebrew damage rider; then prove interruptible resolution with Shield or Counterspell.
+Homebrew is mechanically indistinguishable from published content. Hob D&D owns a grammar for the
+language of D&D rules. RAW-style text (a spell, a class feature, a magic item, a creature's action)
+compiles into executable rule elements, so homebrew written in the style and grammar of the official
+rules is interpreted and simulated exactly like them, with no code and no special syntax.
 
-## Flavour is free and interactive environments
+## What the pack owns
 
-Support presentation-only reflavouring independently of mechanical homebrew. Give compiled actions stable semantic identifiers and structured outcomes suitable for an external presentation resolver (source, targets/point, mechanical area, permitted result facts; host owns audience projection). Do not hardcode spell visuals or require rendering, audio, AI or animation completion. A normal Fireball, fireworks variants and a silent white-hot micro-sun with delayed detonation are the same mechanical definition; angry-chicken Magic Missile uses the same missile rules and targeting. Cosmetic size/color/speed/asset/audio changes never affect area, rolls, damage type, resources, targeting or timing. Use actual SRD mechanics when compiling and resolving; preserve GM adjudication for ambiguity.
+- **The grammar.** Readers for D&D rules prose that compile sentences into rule elements. Each
+  compiled block records the sentence it came from. A sentence the grammar can't read is listed as
+  unresolved; at the table play pauses for the GM. Widening the grammar to read a new phrasing is
+  the normal way coverage grows, and an agent can do it.
+- **Vocabulary and note types.** Creatures (stat blocks in the community Fantasy Statblocks format),
+  characters, spells, items, features, conditions, with their schemas and wiki templates.
+- **Rule elements and policies.** Attacks, saves, ability checks, damage and resistances, conditions,
+  resources, concentration, reactions, areas, cover, and environment interactions (traps, detection
+  including passive checks, locks, disarming) built on hob's game-neutral primitives. Mechanics code
+  never names a feature; it reads a form's data.
+- **The turn driver.** Initiative and turn rules, with step-wise resolution: at each trigger point
+  (a hit, damage taken, a spell cast, leaving reach) the action pauses for reactions such as Shield
+  or Counterspell, then resumes from the state they leave.
+- **Optional rules** as pages a campaign switches on.
+- **Semantic outcomes** for presentation: stable action ids, source, targets or point, the actual
+  mechanical area and the result facts a host may show. Presentation never changes a roll, an area,
+  a target or timing.
 
-Provide reusable D&D rule elements for traps, detection (including applicable passive checks), disarming/bypass, opening/locking and relevant ability checks, saves, damage and conditions as needed by actual supported RAW. Consume host-provided spatial/interaction events through the game-neutral kernel; avoid special-case trap/door names, patrol simulation or a second homebrew execution path. Host controls automation policy and secrecy. Prove equivalent official/homebrew mechanical execution and presentation-independent results using focused fixtures and legally redistributable content.
+## Content
 
-## Development baseline
+The repository ships only SRD 5.2.1 (CC BY 4.0, with its required attribution) and original
+content. A GM imports books they own into their own vault; the pack reads them through the same
+readers and runtime, and never redistributes them. Published and homebrew pages share one path.
 
-Use a minimal TypeScript/pnpm setup, strict types, native ESM, standard package exports and focused CI. Adopt dependencies only when the first slice needs them. License selection and compatibility must be confirmed before importing prototype code or publishing packages.
+## Correctness
+
+Rules as written outrank the code. Rule code and tests quote the SRD 5.2.1 text they implement,
+and a test's expected result is what the quoted text does. A mechanic the engine can't yet run is
+unresolved, never approximated.
+
+## First slice
+
+Compile and run an attack with seeded dice; Shield as a reaction that pauses the turn and turns a
+hit into a miss; and an original reactive homebrew item written in RAW style that compiles and plays
+like printed content, headless from the CLI and at the table.
+
+## Development
+
+TypeScript, strict, native ESM, pnpm, Biome, Vitest; published as an extension package. Adopt
+dependencies only when a slice needs them.

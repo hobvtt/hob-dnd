@@ -1,12 +1,15 @@
 # Engineering guidance
 
-- Prefer maintained upstream libraries, native configuration and ecosystem conventions. Do not write wrappers, glue code, custom scripts or replacement infrastructure when an established solution meets the requirement. Ask for approval before introducing a bespoke replacement when no suitable solution exists.
-- Keep public interfaces small, typed and composable. Prefer pure domain logic, explicit dependencies and composition over inheritance. No speculative abstraction, duplicated state, circular dependencies or alpha compatibility shims.
-- Use stable TypeScript, strict typing, native ESM, Node LTS and pnpm. Prefer package exports over custom resolution; Biome, Vitest and targeted Playwright where appropriate. Use standard GitHub Actions and dependency updates. Keep tests proportional: focused tests and type checks first, no redundant builds or exhaustive parity checks.
-- Deliver vertical slices; stop when the requested behavior is implemented and reasonably verified. Record material architecture decisions once, in short ADRs. Keep documentation and code aligned.
-- Do not copy private campaign data, proprietary assets, credentials or personal infrastructure configuration from the prototype. Verify licenses and attribution before reusing code or content.
-- No AI dependency for ordinary runtime behavior. No automatic deployment or publishing without a release decision.
+Read [docs/architecture.md](docs/architecture.md) and hob's
+[AGENTS.md](https://github.com/hobvtt/hob/blob/main/AGENTS.md); hob's rules apply here too.
 
-## Repository boundary
-
-No special-case code for named content when existing primitives can express it. Add reusable rule elements only when actual RAW or homebrew cases require them. Keep rules independent of tabletop transport and rendering.
+- This is an ordinary hob extension. Use only hob's public extension API; if the pack needs more,
+  propose a general primitive in hob.
+- Grow coverage by widening the grammar and reusing rule elements. Never special-case a named spell,
+  feature or item, and never add a second execution path for homebrew.
+- Quote the SRD 5.2.1 text beside the code and tests that implement it. The quoted text decides the
+  expected result. A rule the engine can't run is unresolved, never approximated.
+- Keep presentation out of mechanics: emit semantic outcomes, never visuals, audio or timing.
+- Ship only SRD 5.2.1 and original content, with the CC BY 4.0 attribution. Never commit
+  proprietary book content.
+- Docs state what the pack does now. Never document past designs or prototypes.
