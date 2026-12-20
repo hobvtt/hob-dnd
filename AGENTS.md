@@ -48,7 +48,7 @@ rules prose (SRD or homebrew) → grammar → rule elements → turn driver and 
 ## Key Directories
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | `docs/` | Architecture. Record material decisions as short ADRs, for example `docs/adr/0001-<slug>.md`. |
 | `README.md` | Public summary, status and the SRD 5.2.1 attribution. |
 
