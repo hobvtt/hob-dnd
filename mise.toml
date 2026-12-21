@@ -6,7 +6,7 @@ min_version = "2026.12.14"
 
 [tools]
 node = "26.15.1"
-"npm:markdownlint-cli2" = "0.24.2"
+"npm:markdownlint-cli2" = "0.25.0"
 
 [tasks.ci]
 description = "Every check CI runs"
