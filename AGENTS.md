@@ -10,7 +10,7 @@ Status: pre-release, docs only. The repository holds `README.md`, `docs/architec
 
 Source of truth: `docs/architecture.md`. Planned pipeline:
 
-```
+```text
 RAW / homebrew prose → readers → validators → semantic compiler → executable mechanics → runtime resolution → structured outcomes
 ```
 
@@ -27,7 +27,7 @@ RAW / homebrew prose → readers → validators → semantic compiler → execut
 ## Key Directories
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | `docs/` | Architecture notes. Record material decisions as short ADRs here, for example `docs/adr/0001-<slug>.md`. |
 | `README.md` | Public summary and status. |
 
