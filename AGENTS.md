@@ -4,7 +4,7 @@
 
 Hob D&D is an executable D&D ruleset targeting SRD 5.2.1 and mechanically compatible homebrew. Official RAW prose and homebrew compile through one path into executable mechanics; the same runtime resolves both.
 
-Status: pre-release, docs only. The repository holds `README.md`, `docs/architecture.md`, `.gitignore` and this file. There is no `package.json`, source, test, CI or license yet. Do not describe or invoke tooling that does not exist; create it as part of the first vertical slice.
+Status: pre-release, docs only. The repository holds `README.md`, `docs/architecture.md`, `.gitignore`, `mise.toml`, a CI workflow and this file. There is no `package.json`, source, test or license yet. Do not describe or invoke tooling that does not exist; create it as part of the first vertical slice.
 
 ## Architecture & Data Flow
 
@@ -35,7 +35,14 @@ When code lands, follow standard TypeScript package layout (`src/`, colocated or
 
 ## Development Commands
 
-None exist yet. When you add `package.json`, use conventional pnpm scripts and record them here:
+```sh
+mise install     # the tools mise.toml pins
+mise run ci      # every check; `mise run ci:<name>` runs one
+```
+
+Each check is a `ci:<name>` task in `mise.toml` that lists every file it reads as `sources`. CI runs only the checks a change touches, so a missing source is a check that silently doesn't run.
+
+When you add `package.json`, use conventional pnpm scripts and record them here:
 
 ```sh
 pnpm install
@@ -65,6 +72,7 @@ Do not add custom build scripts or wrappers when native tool configuration cover
 
 - `docs/architecture.md`: scope, boundaries, first slice and development baseline. Read it before any design work.
 - `AGENTS.md`: these guidelines.
+- `mise.toml`: the pinned tools and the checks CI runs.
 - `.gitignore`: ignores `node_modules/`, `dist/`, `coverage/`, `*.tsbuildinfo` and `.env*` (except `.env.example`).
 
 ## Runtime/Tooling Preferences

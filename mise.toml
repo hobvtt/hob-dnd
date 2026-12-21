@@ -1,0 +1,18 @@
+# The project's pinned tools and tasks, for CI (.github/workflows/ci.yml) and for your machine: `mise run ci`.
+#
+# Each check is a task named `ci:<name>` that lists every file it reads as `sources`. CI runs a check only when a change
+# touches one of them, or this file; a check without `sources` runs on every change.
+min_version = "2026.12.14"
+
+[tools]
+node = "26.15.1"
+"npm:markdownlint-cli2" = "0.24.2"
+
+[tasks.ci]
+description = "Every check CI runs"
+depends = ["ci:*"]
+
+[tasks."ci:markdown"]
+description = "Lint the Markdown"
+sources = ["**/*.md", "**/.markdownlint*"]
+run = 'markdownlint-cli2 "**/*.md"'
