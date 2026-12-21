@@ -88,3 +88,18 @@ Do not add custom build scripts or wrappers when native tool configuration cover
 - Use scenario fixtures drawn from SRD 5.2.1 or original homebrew. Test that official and homebrew definitions with equivalent mechanics execute identically, and that results do not depend on presentation (reflavoured variants give the same mechanical outcome).
 - Test diagnostics: unsupported or ambiguous input must yield a diagnostic or adjudication request.
 - No coverage threshold is defined. Keep tests in proportion to the change.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `hobvtt/hob-dnd` (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, plus
+`in-progress` for a ticket an agent run has claimed. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
