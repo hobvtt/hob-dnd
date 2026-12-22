@@ -2,6 +2,10 @@
 
 ## Architecture
 
+```text
+RAW / homebrew prose → readers → validators → semantic compiler → executable mechanics → runtime resolution → structured outcomes
+```
+
 - Own D&D-specific vocabulary, rule resolution, content grammar and semantic compilation into executable mechanics.
 - Consume Hob Rules and Hob Wiki through public interfaces where needed. Remain usable headlessly without the VTT.
 - Evaluate dnd-srd-engine, the existing generic kernel and typed rule elements with representative RAW scenarios. Reuse maintained upstream solutions where suitable.
@@ -20,3 +24,16 @@ Provide reusable D&D rule elements for traps, detection (including applicable pa
 ## Development baseline
 
 Use a minimal TypeScript/pnpm setup, strict types, native ESM, standard package exports and focused CI. Adopt dependencies only when the first slice needs them. License selection and compatibility must be confirmed before importing prototype code or publishing packages.
+
+- **Runtime:** Node LTS and pnpm, with no npm, yarn or Bun lockfiles. Stable TypeScript.
+- **Tools:** Biome for linting and formatting, Vitest for tests, and Playwright only where browser behaviour matters.
+- **Layout:** standard TypeScript packages: `src/`, with Vitest files colocated or in `test/`. Expose modules through `package.json` `exports`, not custom path resolution.
+- **Scripts:** conventional pnpm scripts: `typecheck` (`tsc --noEmit`), `lint` (`biome check`), `test` (`vitest run`), and `build` only if a publishable package needs it. Record them in `AGENTS.md` when they exist.
+- **CI and updates:** standard GitHub Actions and standard dependency-update tooling.
+
+### Tests
+
+- Draw scenario fixtures from SRD 5.2.1 or original homebrew.
+- Test that official and homebrew definitions with equivalent mechanics execute identically, and that reflavoured variants give the same mechanical outcome.
+- Test that unsupported or ambiguous input yields a diagnostic or an adjudication request.
+- There is no coverage threshold. Keep tests in proportion to the change.
