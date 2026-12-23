@@ -61,16 +61,19 @@ In a Coder workspace, the dev container, a factory run or a Claude Code cloud se
 something is missing, [declare it](https://github.com/Thedougler/repo-template#setup), so that `mise run setup` installs
 it everywhere.
 
-Each check is a `ci:<name>` task in `mise.toml` that lists every file it reads as `sources`: CI runs only the checks a
-change touches, so a missing source is a check that silently does not run. CI itself is shared by every project and
-changed in `Thedougler/repo-template`, as are the other files `README.md` there lists as the template's.
+Each check is a `ci:<name>` task that lists every file it reads as `sources`: the project's own in `mise.toml`, the
+shared ones in `.config/mise/conf.d/`. CI runs only the checks a change touches, so a missing source is a check that
+silently does not run. CI itself is shared by every project and changed in `Thedougler/repo-template`, as are the other
+files `README.md` there lists as the template's.
 
 ## Verification
 
-- Run the checks for what you changed, once: `mise run ci:<name>`. Rerun one only when its inputs changed or it failed.
-  CI runs the rest.
-- For a bug that is hard to reproduce or a risky change, check as much as you need to.
-- In a project with a UI, look at the rendered result (a screenshot) before you call it done.
+- The evidence for a change is a pass from each `ci:<name>` check whose `sources` cover the files you changed. Run each
+  one once, and again only when its inputs changed or it failed. CI runs the rest. `mise tasks info ci:<name>` shows a
+  check's `sources`.
+- When a change alters behavior that no check covers, or is risky, do what the user would do (run the command, send the
+  request) and report what you observed. For a bug, show the steps that failed before and work now.
+- In a project with a UI, the evidence also includes a screenshot of the rendered result.
 - Do what was asked. List other work worth doing at the end, and leave it.
 
 This project's own checks go below this line.
@@ -80,6 +83,17 @@ This project's own checks go below this line.
 Every change lands through a pull request whose CI is green. What the software factory does for
 it: `docs/services/factory.md` in `Thedougler/homelab-ops`.
 
+After a push, follow the change with `ci-events` in a background job. It prints one JSON line per thing to act on, such
+as why a check failed or what blocks the merge:
+
+```sh
+ci-events --pr 123                # until CI passes or fails
+ci-events --pr 123 --until live   # through the merge, and the deployment where the project has one
+ci-events --pr 123 --status       # where it stands now, without waiting
+```
+
+The skill `ci-events` says what to do about each line, and how to wait where background jobs don't report back.
+
 ## Agent skills
 
 ### Issue tracker
@@ -88,9 +102,11 @@ Issues live in GitHub Issues on this repository (`gh` CLI). See `docs/agents/iss
 
 ### Triage labels
 
-Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, plus
-`in-progress` for a ticket an agent run has claimed. See `docs/agents/triage-labels.md`.
+Five state roles, one per issue at a time: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`,
+`wontfix`. `in-progress` is separate: it is a claim, and says that an agent run is working on the issue. See
+`docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Take a term from the glossary (through root `GLOSSARY-MAP.md` if there is one, else root `GLOSSARY.md`), then from the
+code, tests and docs. Decisions are in `docs/adr/`. Any of these files can be absent. See `docs/agents/domain.md`.

@@ -9,3 +9,11 @@ pre-push:
       run: |
         CI_BASE=$(git merge-base HEAD origin/HEAD 2>/dev/null || true) \
           mise run lint
+
+# Optional example. Uncomment this block for feedback before committing docs.
+# A staged Markdown change triggers the same whole-docs check as CI.
+# pre-commit:
+#   jobs:
+#     - name: prose
+#       glob: "docs/**/*.md"
+#       run: mise run ci:prose

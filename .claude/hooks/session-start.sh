@@ -6,7 +6,7 @@ set -euo pipefail
 
 note=""
 "$CLAUDE_PROJECT_DIR/scripts/setup.sh" >&2 ||
-  note='"additionalContext": "scripts/setup.sh failed, so tools or dependencies may be missing. Run it to see why.", '
+  note='"additionalContext": "scripts/setup.sh failed, so tools, dependencies or agent skills may be missing. Run it to see why.", '
 # Later commands find mise and the tools it installed.
 echo "export PATH=\"\$HOME/.local/share/mise/shims:\$HOME/.local/bin:\$PATH\"" >>"$CLAUDE_ENV_FILE"
 # The skills arrived after Claude Code looked for them.

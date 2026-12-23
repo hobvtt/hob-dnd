@@ -13,7 +13,14 @@ missing() { ! grep -qs "\"source\": \"$1\"" "$HOME/.agents/.skill-lock.json"; }
 add() { skills add "$@" --global --agent universal claude-code --yes --no-telemetry; }
 
 if missing Thedougler/skills; then
-  add Thedougler/skills --skill '*' || echo "setup: could not install Thedougler/skills" >&2
+  add Thedougler/skills --skill '*' || echo "setup:skills: could not install the agent skills from Thedougler/skills; setup continues without them" >&2
+fi
+
+# The command of the skill `ci-events`.
+ci_events=$HOME/.agents/skills/ci-events/scripts/ci-events.ts
+if [ -f "$ci_events" ]; then
+  mkdir -p "$HOME/.local/bin" && ln -sf "$ci_events" "$HOME/.local/bin/ci-events" ||
+    echo "setup:skills: could not link the command ci-events; setup continues without it" >&2
 fi
 
 if missing mattpocock/skills; then
@@ -22,5 +29,5 @@ if missing mattpocock/skills; then
   add mattpocock/skills --skill $(
     curl -fsSL https://raw.githubusercontent.com/mattpocock/skills/main/.claude-plugin/plugin.json |
       node -p 'JSON.parse(fs.readFileSync(0)).skills.map((p) => p.split("/").pop()).join(" ")'
-  ) || echo "setup: could not install mattpocock/skills" >&2
+  ) || echo "setup:skills: could not install the agent skills from mattpocock/skills; setup continues without them" >&2
 fi
