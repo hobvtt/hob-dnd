@@ -17,7 +17,7 @@ problem() {
 # Of this project's own config: a person's global mise tasks are listed too.
 tasks=$(mise tasks ls --json | jq --arg root "$root/" '[.[] | select(.source | startswith($root))]')
 for name in setup build lint test ci fmt; do
-  jq -e --arg n "$name" 'any(.name == $n)' <<<"$tasks" >/dev/null || problem "mise.toml: there is no task \`$name\`"
+  jq -e --arg n "$name" 'any(.name == $n)' <<<"$tasks" >/dev/null || problem "mise.toml: the standard task \`$name\` is missing"
 done
 # The template's own `test` does nothing, which has to be a project's decision.
 jq -e --arg own "$root/mise.toml" 'any(.name == "test" and (.source == $own or any(.config_sources[]?; . == $own)))' \
@@ -65,7 +65,7 @@ scan() {
       if (line ~ /@latest([^[:alnum:]]|$)/) report("name a version instead of latest")
       if (FILENAME !~ /\.(sh|toml)$/ && line ~ /[[:alnum:]]:latest([^[:alnum:]]|$)/) report("name the version of the image instead of latest")
       if (FILENAME ~ /\.toml$/ && section !~ /^\[bootstrap\.packages\]/ && line ~ /= *"latest"/) report("name a version instead of latest")
-      if (line ~ /(curl|wget) [^|]*\|[^|]*[ \/](ba|da|z)?sh([^[:alnum:]_.-]|$)/) report("download a named version instead of running a script from the web")
+      if (line ~ /(curl|wget) [^|]*\|[^|]*[ \/][bdz]?a?sh([^[:alnum:]_.-]|$)/) report("download a named version instead of running a script from the web")
       n = split(line, words, /[ \t"\047(]+/)
       for (i = 1; i < n; i++) {
         if (words[i] !~ /^(npx|bunx|uvx)$/ || (words[i] == "npx" && words[i + 1] !~ /^(-y|--yes)$/)) continue

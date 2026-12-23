@@ -13,6 +13,7 @@ experimental = true
 [deps.bun]
 [deps.uv]
 [deps.poetry]
+env = { POETRY_VIRTUALENVS_IN_PROJECT = "true" } # .venv, where uv and pip have theirs
 [deps.go]
 [deps.bundler]
 [deps.composer]

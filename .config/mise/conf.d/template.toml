@@ -19,12 +19,13 @@ node = "26.15.1"
 # devcontainer.yml checks. With CI=true it leaves out what only a person's checkout needs: the skills and the Git hook.
 # Context7: /jdx/mise, "bootstrap packages apt"
 [tasks.setup]
-description = "Install the system packages, the tools, the dependencies and what else this project needs, then build it"
+description = "Install the system packages, tools, dependencies, prose rules, agent skills and Git hook, run the project's own setup steps, then build"
 run = [
   "mise bootstrap packages apply --yes",
   "mise install --include-task-tools",
   { task = "setup:system" },
   { task = "setup:deps" },
+  { task = "setup:vale" },
   { task = "setup:skills" },
   { task = "setup:hooks" },
   { task = "setup:project" },
@@ -59,7 +60,7 @@ run = "true"
 
 [tasks.lint]
 description = "Every check that only reads the code: the shared ones, and the project's ci:lint, ci:types and ci:format"
-depends = ["ci:{workflows,shell,markdown,secrets,tasks,lint,types,format}"]
+depends = ["ci:{workflows,shell,markdown,prose,secrets,tasks,python,web,ruff,black,biome,eslint,lint,types,format}"]
 
 [tasks.test]
 description = "The project's tests: define the task in mise.toml, with `depends` naming its ci:<name> tests"
@@ -89,16 +90,16 @@ run = ["actionlint", "zizmor --offline --no-progress --min-severity medium .gith
 description = "shellcheck over every script with a shell's shebang line"
 sources = ["**/*"]
 tools = { shellcheck = "0.12.0" }
-run = "git grep -nIE '^#!.*[/ ](ba|da)?sh( |$)' | sed -n 's/:1:.*//p' | xargs -r shellcheck"
+run = "git grep -nIE '^#!.*[/ ](sh|bash|dash)( |$)' | sed -n 's/:1:.*//p' | xargs -r shellcheck"
 
 [tasks."ci:markdown"]
-description = "markdownlint over the documentation; `mise run fmt:markdown` fixes what it can"
+description = "Markdown check: markdownlint over every .md file; `mise run fmt:markdown` fixes what it can"
 sources = ["**/*.md", ".markdownlint-cli2.jsonc"]
 tools = { "npm:markdownlint-cli2" = "0.25.0" }
 run = "git ls-files -z '*.md' | xargs -0 -r markdownlint-cli2"
 
 [tasks."fmt:markdown"]
-description = "Fix what markdownlint can in the documentation"
+description = "Fix what markdownlint can in every .md file"
 tools = { "npm:markdownlint-cli2" = "0.25.0" }
 run = "git ls-files -z '*.md' | xargs -0 -r markdownlint-cli2 --fix"
 
@@ -109,3 +110,18 @@ description = "gitleaks over the commits: no password, token or key in Git"
 sources = ["**/*"]
 tools = { "aqua:gitleaks/gitleaks" = "8.30.1" }
 run = 'gitleaks git --no-banner --redact --verbose --log-opts="${CI_BASE:+$CI_BASE..}HEAD" .'
+
+# The prose check's version. Vale is no task tool: `mise install --include-task-tools` would install it without docs too.
+[vars]
+vale = "aqua:vale-cli/vale@3.32.0"
+
+[tasks."setup:vale"]
+description = "Install Vale and the prose rules .vale.ini pins, for ci:prose, where docs/ has Markdown"
+skip_if = "[ -z \"$(git ls-files 'docs/*.md')\" ] || { [ -d .vale/styles/ai-tells ] && cmp -s .vale.ini .vale/synced.ini; }"
+run = "mise exec {{vars.vale}} -- vale sync && cp .vale.ini .vale/synced.ini"
+
+[tasks."ci:prose"]
+description = "Prose check: Vale over the Markdown in docs/, for AI writing patterns; fix the wording"
+sources = ["docs/**", ".vale.ini"]
+depends = ["setup:vale"]
+run = "git ls-files -z 'docs/*.md' | xargs -0 -r mise exec {{vars.vale}} -- vale"
