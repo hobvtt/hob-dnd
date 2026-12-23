@@ -1,0 +1,21 @@
+# Which of this project's documents Nick's agents can search from every project (Hindsight's Knowledge Bank `projects`).
+# homelab-ops reads this file every hour in each private repository; a public one is left out. Edit it here: a pattern
+# may match nothing yet. To share nothing, delete the file.
+# How it works: homelab-ops docs/services/hindsight.md, "Knowledge sync".
+
+# A file goes in under the first kind that matches it, in this order.
+adr = ["docs/adr/*.md"]
+runbook = ["runbooks/**/*.md", "docs/runbooks/**/*.md"]
+spec = [
+  "GLOSSARY.md",
+  "docs/architecture.md",
+  "docs/design.md",
+  "docs/design/**/*.md",
+  "docs/direction.md",
+  "docs/foundation.md",
+]
+docs = ["README.md", "docs/**/*.md"]
+
+# The template's own files, the same in every project, and dated notes whose results the documents above hold. Leave out
+# generated files and copies of another project's documents too.
+exclude = ["docs/agents/**", "docs/research/**"]
